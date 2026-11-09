@@ -5,7 +5,7 @@
 
 **ECCV 2020 · Modern PyTorch implementation**
 
-[Paper](https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123470715.pdf) · [Weights](https://huggingface.co/KumaPower/MEDFE) · [Quick start](#quick-start) · [Training](#training) · [Datasets](docs/data.md) · [Architecture](#architecture)
+[Paper](https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123470715.pdf) · [Weights](https://huggingface.co/KumaPower/MEDFE) · [Live demo](https://huggingface.co/spaces/KumaPower/MEDFE-Inpainting-Studio) · [Quick start](#quick-start) · [Training](#training) · [Datasets](docs/data.md) · [Architecture](#architecture)
 
 Hongyu Liu · Bin Jiang · Yibing Song · Wei Huang · Chao Yang
 
@@ -18,6 +18,15 @@ Hongyu Liu · Bin Jiang · Yibing Song · Wei Huang · Chao Yang
 This repository is a new PyTorch implementation of **MEDFE**, which jointly recovers image structure and texture through a mutual encoder–decoder and feature equalization. It provides batched training, reproducible random masks, explicit configuration, resumable checkpoints, and offline inference.
 
 The network combines a **PartialConv residual encoder** with a **GroupNorm/SiLU residual decoder**, using nearest-neighbor upsampling and ordinary convolutions. Structure and texture branches fill missing features through multi-scale partial convolutions, followed by channel equalization and bilateral propagation. A single forward pass produces the completed RGB image.
+
+## Interactive demo
+
+[**Open MEDFE Inpainting Studio on Hugging Face**](https://huggingface.co/spaces/KumaPower/MEDFE-Inpainting-Studio)
+
+1. Upload an RGB image and paint the area to fill, or upload a binary mask (white fills, black keeps). To use a ready-made pair, select a thumbnail in **Sample gallery** below the workspace.
+2. Click **Run MEDFE** to generate a completion. Compare it with the masked input using the wipe slider, inspect the structure and texture predictions, or download the completion as a PNG.
+
+The studio runs the released checkpoint at **256 × 256** and preserves the unmasked pixels of the resized input.
 
 ## Quick start
 
